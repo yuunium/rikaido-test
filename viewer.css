@@ -1,0 +1,181 @@
+.sev-panel {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 2147483647;
+  top: 12px;
+  right: 12px;
+  width: min(430px, calc(100vw - 24px));
+  height: min(720px, calc(100vh - 24px));
+  min-width: 280px;
+  min-height: 180px;
+  max-height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
+  resize: both;
+  overflow: hidden;
+  color: #172033;
+  background: #f8fafc;
+  border: 1px solid #94a3b8;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, .28);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.sev-panel * { box-sizing: border-box; }
+.sev-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  align-items: center;
+  padding: 10px 12px;
+  color: #fff;
+  background: #0f766e;
+  border-radius: 11px 11px 0 0;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+.sev-header strong { font-size: 15px; }
+.sev-status { grid-column: 1; font-size: 11px; opacity: .9; }
+.sev-controls { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; cursor: default; }
+.sev-controls button {
+  min-width: 30px;
+  padding: 3px 7px;
+  color: #fff;
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.sev-list { overflow: auto; padding: 10px; }
+.sev-panel.sev-collapsed {
+  width: 280px !important;
+  height: 58px !important;
+  min-height: 0;
+  resize: none;
+}
+.sev-collapsed .sev-list,
+.sev-collapsed .sev-current { display: none; }
+.sev-collapsed .sev-header { border-radius: 11px; }
+.sev-dragging {
+  opacity: .92;
+  box-shadow: 0 16px 44px rgba(15, 23, 42, .4);
+}
+.sev-current {
+  flex: 0 0 auto;
+  max-height: 46vh;
+  overflow: auto;
+  padding: 10px 12px;
+  background: #eff6ff;
+  border-bottom: 2px solid #60a5fa;
+}
+.sev-current-empty { color: #64748b; }
+.sev-current-label {
+  margin-bottom: 5px;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.sev-current-question {
+  margin-bottom: 8px;
+  color: #172033;
+  font-weight: 700;
+}
+.sev-current-choices { display: grid; gap: 4px; }
+.sev-current-choice {
+  padding: 5px 7px;
+  background: rgba(255,255,255,.8);
+  border-radius: 5px;
+}
+.sev-current-correct {
+  color: #14532d;
+  background: #bbf7d0;
+  outline: 2px solid #22c55e;
+  font-weight: 800;
+}
+.sev-current-answer {
+  margin-top: 9px;
+  padding: 8px 10px;
+  color: #fff;
+  background: #15803d;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.sev-empty, .sev-warning {
+  padding: 12px;
+  color: #475569;
+  background: #fff;
+  border-radius: 8px;
+}
+.sev-warning { margin-top: 8px; color: #92400e; background: #fffbeb; }
+.sev-response + .sev-response { margin-top: 14px; border-top: 2px solid #cbd5e1; padding-top: 12px; }
+.sev-meta { margin-bottom: 8px; color: #475569; }
+.sev-meta summary, .sev-raw summary { cursor: pointer; font-weight: 600; }
+.sev-url { margin-top: 4px; overflow-wrap: anywhere; font-size: 11px; }
+.sev-card {
+  margin: 8px 0;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #dbe3ed;
+  border-radius: 8px;
+}
+.sev-question { font-weight: 650; white-space: pre-wrap; }
+.sev-choices { margin: 7px 0; padding-left: 27px; }
+.sev-choices li { margin: 3px 0; }
+.sev-choices li::marker { content: ""; }
+.sev-correct-choice {
+  padding: 3px 6px;
+  color: #14532d;
+  background: #dcfce7;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.sev-answer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.sev-answer {
+  flex: 1 1 220px;
+  padding: 7px 9px;
+  color: #14532d;
+  background: #dcfce7;
+  border-left: 4px solid #22c55e;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.sev-type-button {
+  padding: 4px 8px;
+  color: #1d4ed8;
+  background: #dbeafe;
+  border: 1px solid #93c5fd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+.sev-type-button:hover,
+.sev-type-button-hover {
+  background: #bfdbfe;
+}
+.sev-type-button-active {
+  color: #fff;
+  background: #2563eb;
+  border-color: #2563eb;
+}
+.sev-raw { margin-top: 8px; }
+.sev-raw pre {
+  max-height: 280px;
+  overflow: auto;
+  padding: 8px;
+  color: #dbeafe;
+  background: #0f172a;
+  border-radius: 6px;
+  font: 11px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

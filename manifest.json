@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "スーパー英語 問題・解答ビューア",
+  "version": "1.4.3",
+  "description": "受信したCFCレスポンスから問題文・選択肢・解答番号をページ上に一覧表示します。",
+  "permissions": [],
+  "host_permissions": [
+    "https://supereigo.campus.kit.ac.jp/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://supereigo.campus.kit.ac.jp/*"
+      ],
+      "js": [
+        "page-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://supereigo.campus.kit.ac.jp/*"
+      ],
+      "css": [
+        "viewer.css"
+      ],
+      "js": [
+        "viewer.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "スーパー英語 問題・解答ビューア"
+  }
+}
